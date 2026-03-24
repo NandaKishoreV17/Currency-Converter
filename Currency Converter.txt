@@ -1,0 +1,49 @@
+import java.util.*;
+public class CurrencyConverter {
+    String[] currencyNames = {"USD", "EUR", "GBP", "INR", "AUD"};
+    double[] toUSD = {1.0, 1.18, 1.33, 0.0134, 0.74}; 
+    final double SAME_COUNTRY_TAX = 12.0;         
+    final double DIFFERENT_COUNTRY_TAX = 18.0;   
+    public void displayCurrencies() {
+        System.out.println("\nAvailable Currencies:");
+        for (int i = 0; i < currencyNames.length; i++) {
+            System.out.printf("%d. %s%n", i + 1, currencyNames[i]);
+        }
+    }
+    public void showConversions(int sourceIndex, int targetIndex, double amount) {
+        String sourceCurrency = currencyNames[sourceIndex];
+        String targetCurrency = currencyNames[targetIndex];
+        System.out.println(" Converted Currency in Source Country ");
+        double amountInUSD = amount * toUSD[sourceIndex];
+        double convertedTargetAmount = amountInUSD / toUSD[targetIndex];
+        System.out.println();
+        double basePriceTargetInSource = convertedTargetAmount / (1 + SAME_COUNTRY_TAX / 100);
+        double taxTargetInSource = basePriceTargetInSource * (SAME_COUNTRY_TAX / 100);
+        double finalPriceTargetInSource = basePriceTargetInSource + taxTargetInSource;
+        System.out.printf("Base Price (before 12%% tax): %.2f %s%n", basePriceTargetInSource, targetCurrency);
+        System.out.printf("Tax Amount (12%%): %.2f %s%n", taxTargetInSource, targetCurrency);
+        System.out.printf("Final Price: %.2f %s%n", finalPriceTargetInSource, targetCurrency);
+        System.out.println();
+        System.out.println(" Converted Currency in Target Country ");
+        double basePriceTargetInTarget = convertedTargetAmount / (1 + SAME_COUNTRY_TAX / 100);
+        double taxTargetInTarget = basePriceTargetInTarget * (DIFFERENT_COUNTRY_TAX / 100);
+        double finalPriceTargetInTarget = basePriceTargetInTarget + taxTargetInTarget;
+        System.out.println();
+        System.out.printf("Base Price (before 18%% tax): %.2f %s%n", basePriceTargetInTarget, targetCurrency);
+        System.out.printf("Tax Amount (18%%): %.2f %s%n", taxTargetInTarget, targetCurrency);
+        System.out.printf("Final Price: %.2f %s%n", finalPriceTargetInTarget, targetCurrency);
+    }
+    public static void main(String[] args) {
+        CurrencyConverter converter = new CurrencyConverter();
+        Scanner scanner = new Scanner(System.in);
+        converter.displayCurrencies();
+        System.out.print("\nSelect Source Currency (number): ");
+        int source = scanner.nextInt() - 1;
+        System.out.print("Select Target Currency (number): ");
+        int target = scanner.nextInt() - 1;
+        System.out.print("Enter Amount in Source Currency: ");
+        double amount = scanner.nextDouble();
+        System.out.println();
+        converter.showConversions(source, target, amount);
+    }
+}
